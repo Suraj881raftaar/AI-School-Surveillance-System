@@ -119,6 +119,32 @@ folders = [
 for folder in folders:
     os.makedirs(folder, exist_ok=True)
 
+def open_path(path: str) -> None:
+    """Open a file or directory using the default OS application."""
+    import sys
+    import subprocess
+    if sys.platform == "win32":
+        import os
+        os.startfile(path)
+    elif sys.platform == "darwin":
+        subprocess.call(["open", path])
+    else:
+        subprocess.call(["xdg-open", path])
+
+
+def print_file(path: str) -> None:
+    """Send a file to the default printer."""
+    import sys
+    import subprocess
+    if sys.platform == "win32":
+        import os
+        os.startfile(path, "print")
+    elif sys.platform == "darwin":
+        subprocess.call(["lpr", path])
+    else:
+        subprocess.call(["lpr", path])
+
+
 def init_database() -> None:
     import shutil
     import sqlite3

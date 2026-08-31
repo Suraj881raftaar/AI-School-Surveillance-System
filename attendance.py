@@ -980,15 +980,13 @@ class AttendanceFrame(ttk.Frame):
             self.status_text.set(f"Report ready: {report_path}")
 
             try:
-                if os.name == "nt":
-                    os.startfile(report_path, "print")
-                else:
-                    os.startfile(report_path)
+                from config import print_file
+                print_file(report_path)
             except (AttributeError, OSError):
                 messagebox.showinfo("Print Report", f"Report saved:\n{report_path}")
             else:
                 messagebox.showinfo("Print Report", "Report sent to printer.")
-        except OSError as error:
+        except Exception as error:
             messagebox.showerror("Print Report", str(error))
 
     def validate_form(self) -> bool:
