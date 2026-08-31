@@ -537,7 +537,8 @@ class FaceTrainingFrame(ttk.Frame):
             messagebox.showwarning("Missing Folder", "Dataset directory does not exist yet.")
             return
         try:
-            os.startfile(DATASET_FOLDER)
+            from config import open_path
+            open_path(DATASET_FOLDER)
         except Exception as e:
             messagebox.showerror("Error", f"Failed to open directory:\n{e}")
 
@@ -547,7 +548,8 @@ class FaceTrainingFrame(ttk.Frame):
             messagebox.showwarning("Missing Folder", "Models directory does not exist yet.")
             return
         try:
-            os.startfile(MODEL_FOLDER)
+            from config import open_path
+            open_path(MODEL_FOLDER)
         except Exception as e:
             messagebox.showerror("Error", f"Failed to open directory:\n{e}")
 
